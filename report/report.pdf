@@ -1,0 +1,102 @@
+# Relational Database Design for a University Enrollment System
+
+## 1. Introduction
+
+This project demonstrates the design and implementation of a relational database using SQLite. The goal of the database is to model a simplified university course enrollment system that represents relationships between students, instructors, courses, and academic departments.
+
+Relational databases are commonly used to manage structured data where relationships between entities must be preserved and enforced. In this project, the database was designed to support typical academic operations such as student enrollment in courses, course assignment to instructors, and departmental organization.
+
+The system was implemented using SQLite due to its simplicity and portability. All data used in the database was synthetically generated using a Python script in order to avoid the use of external datasets. The final database contains multiple related tables and more than one thousand records, satisfying the requirements of the assignment.
+
+The design also demonstrates the use of different measurement scales, including nominal, ordinal, interval, and ratio variables.
+
+---
+
+## 2. Data Generation Method
+
+All data in the database was generated programmatically using Python. The generation process uses randomized values to create realistic but synthetic records.
+
+The Python script connects to the SQLite database and inserts records into each table while respecting the relational constraints defined in the schema.
+
+The following approach was used for each table:
+
+Departments were created using a fixed list of academic disciplines such as Computer Science, Mathematics, Business, Psychology, and Engineering.
+
+Instructor records were generated using randomly generated names from the Faker Python library. Each instructor was assigned to a department and given a randomly generated number of years of teaching experience.
+
+Student records were generated using randomized attributes including gender, level of study, enrollment year, and age. Gender represents a categorical attribute, while study level represents an ordered academic progression from undergraduate to doctoral level.
+
+Courses were generated using a predefined list of course titles such as Machine Learning, Database Systems, Statistics, Marketing Analytics, Psychometrics, and Data Mining. Each course was assigned to a department and given a credit value.
+
+Finally, enrollment records were generated randomly to connect students with courses and instructors. Each enrollment record includes the semester, student grade, and attendance rate.
+
+The enrollment table was designed with a compound primary key consisting of student_id, course_id, and semester. This constraint prevents duplicate enrollment records for the same student in the same course during the same semester.
+
+A total of more than one thousand enrollment records were generated to satisfy the assignment requirement for dataset size.
+
+---
+
+## 3. Database Schema Design
+
+The database was designed using a normalized relational structure consisting of five tables:
+
+Departments
+Stores information about academic departments within the university.
+
+Instructors
+Stores instructor information and links each instructor to a department.
+
+Students
+Stores basic demographic and academic information about students.
+
+Courses
+Stores course information including the department responsible for the course.
+
+Enrollments
+Acts as a junction table linking students, courses, and instructors while storing enrollment-related information.
+
+Foreign key constraints were used to enforce relationships between the tables. For example, each course references a department, and each enrollment references a student, course, and instructor.
+
+The use of separate tables prevents data redundancy and ensures consistency. For example, department names are stored only once in the departments table rather than being repeated for every instructor or course.
+
+The enrollments table represents a many-to-many relationship between students and courses. Because students can enroll in multiple courses and courses can have multiple students, a separate junction table is required.
+
+The schema also contains a compound primary key in the enrollments table. This ensures that the same student cannot be recorded as enrolled in the same course during the same semester more than once.
+
+---
+
+## 4. Data Types and Measurement Scales
+
+The database includes attributes representing several measurement scales commonly used in data analysis.
+
+Nominal variables represent categorical values without inherent ordering. Examples include gender and department_name.
+
+Ordinal variables represent categories with meaningful ordering. In this dataset, difficulty_level for courses and study_level for students represent ordered categories.
+
+Interval variables represent numeric values where differences are meaningful but zero does not represent the absence of the quantity. Enrollment_year is treated as an interval variable because differences between years are meaningful.
+
+Ratio variables represent numeric measurements with a true zero point. Examples include age, credits, years_experience, grade, and attendance_rate.
+
+Including multiple measurement types allows the dataset to support various analytical techniques and reflects real-world database design practices.
+
+---
+
+## 5. Ethical and Data Privacy Considerations
+
+Ethical considerations are important when designing and distributing datasets. Real educational data often contains personally identifiable information and must be protected to ensure student privacy.
+
+To avoid privacy concerns, this project uses only synthetically generated data. Student identities are represented using numeric identifiers rather than real names or personal information. Instructor names were generated using a random name generator and do not correspond to real individuals.
+
+Synthetic data generation is commonly used in research and teaching environments when realistic datasets are required but access to real-world data is restricted due to privacy regulations.
+
+By generating artificial data, this project avoids ethical risks associated with handling sensitive information while still providing a realistic dataset for demonstrating relational database design.
+
+---
+
+## 6. Conclusion
+
+This project demonstrated the design and implementation of a relational SQLite database representing a university enrollment system. The system includes multiple normalized tables, foreign key constraints, and a compound primary key to maintain data integrity.
+
+Synthetic data generation was used to populate the database with more than one thousand records while ensuring that no external datasets were required.
+
+The final database structure supports realistic academic relationships between students, courses, instructors, and departments while also demonstrating the use of different measurement scales. This design provides a suitable foundation for further analysis, including querying and association rule exploration.
